@@ -1,0 +1,21 @@
+--- app_seeded/mainwindow.cpp	2026-11-29 03:48:01.137046055 +0900
++++ work/app_fixed/mainwindow.cpp	2026-11-29 04:33:03.054191088 +0900
+@@ -219,6 +219,8 @@
+     m_pendingRawRpm = rawRpm;
+     m_pendingRpm = finalRpm;
+     m_history.append({m_lastSerialTime, rawRpm, finalRpm, source});
++    if (m_history.size() > kHistoryMax)
++        m_history.remove(0, m_history.size() - kHistoryMax);   // bounded window: P95 cost no longer grows with run time
+ }
+ 
+ void MainWindow::refreshRpmStats()
+--- app_seeded/mainwindow.h	2026-11-29 03:41:15.515674475 +0900
++++ work/app_fixed/mainwindow.h	2026-11-29 04:33:03.054297744 +0900
+@@ -111,6 +111,7 @@
+     static constexpr int kSmallDelta = 5;
+     static constexpr int kMaxLineLen = 64;
+     static constexpr int kMaxBufferBytes = 8 * 1024;
++    static constexpr int kHistoryMax = 1024;   // recent-sample window for the P95 statistic
+ };
+ 
+ #endif // MAINWINDOW_H

@@ -1,0 +1,9 @@
+QT += core gui widgets serialport testlib
+CONFIG += console c++17 testcase
+CONFIG -= app_bundle
+TARGET = tst_mainwindow
+TEMPLATE = app
+INCLUDEPATH += /src/validation/blind_diagnosis/work/app_fixed
+HEADERS += /src/validation/blind_diagnosis/work/app_fixed/mainwindow.h /src/validation/blind_diagnosis/work/app_fixed/timestamplabel.h /src/validation/blind_diagnosis/work/app_fixed/rpmparser.h /src/validation/blind_diagnosis/work/app_fixed/framecheck.h
+SOURCES += tst_mainwindow.cpp /src/validation/blind_diagnosis/work/app_fixed/mainwindow.cpp
+FORMS += /src/validation/blind_diagnosis/work/app_fixed/mainwindow.ui

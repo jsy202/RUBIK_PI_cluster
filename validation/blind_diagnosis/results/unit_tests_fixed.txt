@@ -1,0 +1,1 @@
+tst_mainwindow (repo test, compiled against work/app_fixed): Totals: 29 passed, 0 failed, 0 skipped (1 XFAIL known defect DEF-SW-03, pre-existing, counted as pass)
