@@ -1,0 +1,4 @@
+current_app: expected PASS, got PASS, slowest flush after 300000 samples = 0.011092 ms
+defective_copy: expected FAIL, got FAIL, slowest flush after 300000 samples = 63.3923 ms
+fixed_copy: expected PASS, got PASS, slowest flush after 300000 samples = 0.043112 ms
+regression check OK

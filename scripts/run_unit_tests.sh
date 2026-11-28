@@ -14,6 +14,10 @@ for t in tst_framecheck tst_rpmparser; do
     "./$t"
 done
 
+mkdir -p "$OUT/tst_flushcost" && cd "$OUT/tst_flushcost"
+qmake "$SRC/tests/tst_flushcost/tst_flushcost.pro" >/dev/null && make -j2 >/dev/null
+QT_QPA_PLATFORM=offscreen ./tst_flushcost
+
 mkdir -p "$OUT/tst_mainwindow" && cd "$OUT/tst_mainwindow"
 qmake "$SRC/tests/tst_mainwindow/tst_mainwindow.pro" >/dev/null && make -j2 >/dev/null
 QT_QPA_PLATFORM=offscreen ./tst_mainwindow

@@ -134,3 +134,15 @@ CSV 행 수가 샘플 수보다 훨씬 적은 이유: UI가 30 Hz로 마지막 �
 - 계측본의 로그 기록이 약간의 추가 부하를 주었으나(instr와 seeded의 분 표가 거의 같음) 영향은 정량하지 않았다.
 
 산출물: `work/` (소스 사본, 스크립트, runs), `results/` (obs_*.json, per_minute_long.csv, stage_per_minute_instr_long.json, timeline.svg, fix.diff, unit_tests_fixed.txt).
+
+## 9. 회귀검증 (추가)
+수정 뒤 "같은 결함이 다시 생기면 자동으로 잡히는가"를 위해 `tests/tst_flushcost`를 추가했다. 샘플 30만 개를 처리한 뒤 이어지는 64번의 화면 갱신 중 가장 느린 것이 10 ms 미만인지만 검사한다(원인이 어느 코드인지는 가정하지 않는다). `run_regression.sh`로 세 대상을 확인했다.
+
+| 대상 | 기대 | 결과 | 가장 느린 갱신 |
+|---|---|---|---|
+| 현재 저장소 앱 | 통과 | 통과 | 0.011 ms |
+| 결함을 심은 사본(app_seeded) | **실패** | 실패 | 63.4 ms |
+| 고친 사본(app_fixed) | 통과 | 통과 | 0.043 ms |
+
+원자료: `results/regression_run.txt`. 시험을 처음 만들 때 제 시험 코드가 `i * 7919`에서 int 오버플로를 일으켜 세 대상 모두 `bad_alloc`으로 실패했고(앱 문제가 아니라 시험 문제), 64비트 계산으로 고쳐 해결했다. 한계: 임계값 10 ms는 이 PC에서 정상(0.04 ms 이하)과 결함(60 ms대) 사이에 둔 값이며 보드마다 다를 수 있다.
+
